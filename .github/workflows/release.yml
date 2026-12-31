@@ -1,9 +1,9 @@
 # Does for a new tag what ship/release.sh does at home, and then puts everything online.
-# It needs the secret NPM_TOKEN, a token of npmjs.com that may publish.
+# For npm it needs the secret NPM_TOKEN, a token of npmjs.com that may publish. Without it, that step does nothing.
 name: release
 on:
   push:
-    # Only whole versions. A tag like v2.0.0-alpha.1 is a mark for the other tools, and publishes nothing.
+    # Only whole versions. A tag like v2.0.0-alpha.1 publishes nothing.
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
 permissions:
   contents: write
@@ -12,19 +12,8 @@ jobs:
     # A Mac can build for all systems.
     runs-on: macos-latest
     timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: ${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          path: ${{ github.event.repository.name }}
-      # The other tools are built with Pacenote, and look for it in the folder next to theirs.
-      - uses: actions/checkout@v7
-        if: github.event.repository.name != 'pacenote'
-        with:
-          repository: ${{ github.repository_owner }}/pacenote
-          path: pacenote
       - run: 'grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml'
       - uses: actions/setup-node@v7
         with:
@@ -35,9 +24,11 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" dist/release/* --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
-      - run: while read -r file; do npm publish "dist/npm/$file" --access public; done < dist/npm/order.txt
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # People write `uses: Danadev25L/unsnag@v2`: the short tag moves along. The address of schema.json has it, too.
+      - run: |
+          short=${GITHUB_REF_NAME%%.*}
+          git tag -f "$short" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$short"
       # Homebrew reads the formula from the main branch. server.json is for the MCP Registry.
       - run: |
           cp Formula/*.rb server.json "$RUNNER_TEMP"
@@ -51,3 +42,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git diff --cached --quiet || git commit -m "Homebrew: $GITHUB_REF_NAME"
           git push origin main
+      - run: |
+          [ -n "$NODE_AUTH_TOKEN" ] || { echo "There is no NPM_TOKEN, so nothing goes to npm."; exit 0; }
+          while read -r file; do npm publish "dist/npm/$file" --access public; done < dist/npm/order.txt
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

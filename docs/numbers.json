@@ -172,6 +172,16 @@
       "packages": 11,
       "two": 24.8
     },
+    "start": {
+      "one": 80,
+      "two": 6,
+      "runs": 100
+    },
+    "scan": {
+      "one": 0.46,
+      "two": 0.35,
+      "runs": 32
+    },
     "memory": {
       "one": 60.4,
       "two": 8.6

@@ -6,7 +6,7 @@ This is enough to begin with:
 
 ```json
 {
-  "$schema": "https://unpkg.com/unsnag/schema.json",
+  "$schema": "https://raw.githubusercontent.com/Danadev25L/unsnag/v2/schema.json",
   "serve": "npm run dev -- --port {port}",
   "tasks": [
     {
@@ -228,7 +228,7 @@ A shop with a database of its own for every copy, a test user and two tasks:
 
 ```json
 {
-  "$schema": "https://unpkg.com/unsnag/schema.json",
+  "$schema": "https://raw.githubusercontent.com/Danadev25L/unsnag/v2/schema.json",
   "serve": "cp test/seed.db /tmp/{port}.db && DATABASE=/tmp/{port}.db npm start",
   "enter": "await fetch('/login', { method: 'POST', body: new URLSearchParams({ name: 'test', password: 'test' }) })",
   "maxCost": 5,

@@ -143,9 +143,11 @@ But whoever wanted to look at a website a single time needed Node.js first. And 
 |---|---|---|
 | What has to be there first | Node.js 22 or newer | nothing |
 | Size without the browser | <!--= {rust.disk.one} -->28.6<!--/--> MB in <!--= {rust.disk.packages} -->11<!--/--> packages, and Node.js | <!--= {rust.disk.two} -->24.8<!--/--> MB in one file |
+| A start, `unsnag --version` | <!--= {rust.start.one} -->80<!--/--> ms | <!--= {rust.start.two} -->6<!--/--> ms |
+| `unsnag scan` of the demo shop | <!--= {rust.scan.one} -->0.46<!--/--> seconds | <!--= {rust.scan.two} -->0.35<!--/--> seconds |
 | Memory of `unsnag mcp` while it waits | <!--= {rust.memory.one} -->60.4<!--/--> MB | <!--= {rust.memory.two} -->8.6<!--/--> MB |
 
-Both were measured on the same Mac with an Apple chip.
+Both were measured in turns on the same Mac with an Apple chip. Other programs were busy there, so the times are the fastest of <!--= {rust.start.runs} -->100<!--/--> starts and of <!--= {rust.scan.runs} -->32<!--/--> scans. A scan saves little more than the start, because the browser does the rest, and that is the same in both.
 
 **How we know that both do the same.** Version 1 worked through real pages, real visits and thousands of spoiled copies of them, and wrote down every answer. Version 2 got the same, and the answers were compared letter by letter. For patches, settings, HTML files and headers alone, these are <!--= {rust.same.lines} -->151,582<!--/--> lines, and all of them are equal. From <!--= {rust.same.results} -->166<!--/--> recorded results, both make the same report, the same list of fixes, the same patch and the same `unsnag.js`. The tests of version 1 that start the program from outside pass with version 2 as well.
 

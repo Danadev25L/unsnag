@@ -30,13 +30,22 @@ outputs:
 runs:
   using: composite
   steps:
-    # The program of the same version as this action. If a step before has put one on the PATH, that one is taken.
+    # The program of the same version as this action, from its release. If a step before has put one on the PATH, that one is taken.
     - shell: bash
       run: |
         command -v unsnag > /dev/null && exit
         version=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$GITHUB_ACTION_PATH/Cargo.toml" | head -1)
-        npm install --global --prefix "$RUNNER_TEMP/unsnag" "unsnag@$version" --no-audit --no-fund --loglevel=error
-        printf '%s\n' "$RUNNER_TEMP/unsnag/bin" "$RUNNER_TEMP/unsnag" >> "$GITHUB_PATH"
+        release=https://github.com/Danadev25L/unsnag/releases/download/v$version
+        to=$RUNNER_TEMP/unsnag
+        if [ "$RUNNER_OS" = Windows ]; then
+          folder=unsnag-$version-x86_64-pc-windows-gnu
+          curl -fsSL --retry 2 -o "$to.zip" "$release/$folder.zip"
+          unzip -q "$to.zip" -d "$to"
+          echo "$to/$folder" >> "$GITHUB_PATH"
+        else
+          curl -fsSL --retry 2 "$release/install.sh" | PREFIX=$to sh
+          echo "$to/bin" >> "$GITHUB_PATH"
+        fi
     - id: unsnag
       shell: bash
       # Inputs only go through the environment. Nothing of them becomes part of a command.

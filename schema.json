@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://unpkg.com/unsnag/schema.json",
+  "$id": "https://raw.githubusercontent.com/Danadev25L/unsnag/v2/schema.json",
   "title": "unsnag.json",
   "description": "Which website Unsnag looks after, and what people come to do there.",
   "type": "object",

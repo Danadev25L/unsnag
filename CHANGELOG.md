@@ -9,6 +9,7 @@ Unsnag is one program now, written in Rust. Version 1 was written in JavaScript.
 If you use it on the command line, nothing changes. The commands and options, the files and the answers are the same, and `unsnag.json` and `unsnag.patch.json` go on working as they are.
 
 - It no longer needs Node.js. One line installs it, see [the README](README.md#try-it-on-your-website).
+- A start takes 6 ms instead of 80, and `unsnag mcp` needs 9 MB of memory instead of 60 while it waits. [How this was measured](docs/decisions.md#one-program-in-rust-not-a-javascript-package).
 - There is a program for Windows, with Chrome as the browser. We have not tried it on a real Windows computer yet.
 - The GitHub Action is `Danadev25L/unsnag@v2`.
 - `unsnag setup` tells your AI programs where this program is, and no longer starts it with `npx`. If you have connected version 1, run it once more.

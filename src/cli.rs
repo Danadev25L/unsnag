@@ -118,7 +118,7 @@ const OPTIONS: &[Known] = &[
 /// The last two are not for people: what the GitHub Action does, and the shop of the demo.
 const WORDS: [&str; 13] =
     ["scan", "init", "run", "check", "serve", "apply", "build", "demo", "mcp", "setup", "help", "action", "demo-shop"];
-const SCHEMA: &str = "https://unpkg.com/unsnag/schema.json";
+const SCHEMA: &str = "https://raw.githubusercontent.com/Danadev25L/unsnag/v2/schema.json";
 
 /// Why it ends early
 enum Stop {
