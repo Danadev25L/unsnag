@@ -1,0 +1,33 @@
+{
+  "name": "unsnag",
+  "version": "1.0.0",
+  "description": "A website that fixes itself for AI agents. AI agents try real tasks on your site, Unsnag sees where they get stuck, adds hidden names and states, and proves with new tries that it works.",
+  "keywords": ["ai", "agent", "accessibility", "aria", "testing", "lightpanda", "llm", "website", "a11y"],
+  "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/Danadev25L/unsnag.git" },
+  "homepage": "https://github.com/Danadev25L/unsnag#readme",
+  "bugs": "https://github.com/Danadev25L/unsnag/issues",
+  "bin": { "unsnag": "bin/unsnag.js" },
+  "exports": {
+    ".": { "types": "./types/index.d.ts", "default": "./src/index.js" },
+    "./schema.json": "./schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["bin", "src", "types", "demo", "schema.json"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "demo": "node demo/shop.mjs",
+    "types": "tsc -p tsconfig.json",
+    "prepack": "npm run types"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "pacenote": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.1.2"
+  }
+}

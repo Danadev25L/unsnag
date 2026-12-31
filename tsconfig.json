@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "types",
+    "rootDir": "src",
+    "module": "nodenext",
+    "target": "es2024",
+    "lib": ["es2024", "dom"],
+    "types": ["node"],
+    "skipLibCheck": true,
+    "stripInternal": true
+  },
+  "include": ["src/index.js"]
+}

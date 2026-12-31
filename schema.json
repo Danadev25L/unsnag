@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://unpkg.com/unsnag/schema.json",
+  "title": "unsnag.json",
+  "description": "Which website Unsnag looks after, and what people come to do there.",
+  "type": "object",
+  "additionalProperties": false,
+  "anyOf": [{ "required": ["serve"] }, { "required": ["folder"] }, { "required": ["site"] }],
+  "properties": {
+    "$schema": { "type": "string" },
+    "serve": { "type": "string", "description": "The command that starts a copy of the site. {port} is filled in, and the variable PORT is set as well. Every visitor gets a copy of their own.", "examples": ["npm run dev -- --port {port}"] },
+    "folder": { "type": "string", "description": "A folder with the finished files of a static site.", "examples": ["dist"] },
+    "site": { "type": "string", "description": "The address of a site that is running already. All visitors share it.", "examples": ["http://localhost:3000"] },
+    "keep": { "type": "boolean", "default": false, "description": "With \"serve\": start only one copy, and use it for all visitors, one after the other." },
+    "reset": { "type": "string", "description": "Puts a shared site back to the beginning before every visit: a path that is opened, or a command. The command finds the address in the variable SITE.", "examples": ["/test/reset", "npm run db:reset"] },
+    "enter": { "type": "string", "description": "JavaScript that runs on the first page before every visit, for example to log in. It may use await.", "examples": ["await fetch('/login', { method: 'POST', body: new URLSearchParams({ name: 'test', password: 'test' }) })"] },
+    "cwd": { "type": "string", "description": "The folder in which \"serve\" and \"reset\" run, seen from this file.", "default": "." },
+    "hosts": { "type": "array", "items": { "type": "string" }, "description": "Other websites that belong to this one, such as the one for signing in or for paying in test mode. Visitors go nowhere else.", "examples": [["checkout.example.com"]] },
+    "tasks": { "type": "array", "description": "What people come to do. `unsnag init` writes them for you.", "items": { "$ref": "#/definitions/task" } },
+    "tries": { "type": "integer", "minimum": 1, "default": 3, "description": "How often every task is tried. An AI does not do the same thing every time, so once says little." },
+    "rounds": { "type": "integer", "minimum": 0, "default": 3, "description": "How often the fixes may be improved." },
+    "steps": { "type": "integer", "minimum": 1, "default": 20, "description": "After so many looks at the page a visitor has to give up." },
+    "parallel": { "type": "integer", "minimum": 1, "default": 6, "description": "Visitors at the same time. 1 if they share a site that is put back with \"reset\" or that was started with \"keep\"." },
+    "maxCost": { "type": "number", "minimum": 0, "description": "No new round is started once so many dollars are used up." },
+    "model": { "type": "string", "default": "claude-haiku-5-5", "description": "The AI that visits. A small one gets stuck where bigger ones only get slow, so it shows more." },
+    "also": { "type": "array", "items": { "type": "string" }, "description": "More AIs that visit before and after, to see if the fixes help them too.", "examples": [["openai:<model>", "ollama:<model>"]] },
+    "fixer": { "type": "string", "default": "claude-opus-5-6", "description": "The AI that writes the fixes." },
+    "judge": { "type": "string", "default": "claude-opus-5-6", "description": "The AI that reads results nobody has written an exact check for, and that checks if the names are true." },
+    "browser": { "enum": ["lightpanda", "chrome"], "default": "lightpanda", "description": "What the visitors use. Chrome is bigger and slower, but knows everything a website can ask for." },
+    "patch": { "type": "string", "default": "unsnag.patch.json", "description": "Where the fixes are kept. unsnag.js is written next to it." },
+    "out": { "type": "string", "default": ".unsnag", "description": "The folder for reports." }
+  },
+  "definitions": {
+    "texts": { "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }] },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "done"],
+      "properties": {
+        "name": { "type": "string", "description": "A short name for reports and for --task." },
+        "goal": { "type": "string", "description": "What a person would ask an AI agent to do, in their words: what is wanted, not which button.", "examples": ["Put two blue mugs into my cart."] },
+        "start": { "type": "string", "default": "/", "description": "The path where it begins." },
+        "done": { "description": "How to tell that it worked: an exact check, or a sentence that an AI checks.", "anyOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/definitions/done" }] },
+        "hold": { "type": "boolean", "default": false, "description": "Kept back: the AI that writes the fixes never sees this task. Such tasks show whether the site has really become clearer." }
+      }
+    },
+    "done": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "All parts have to be true at the end. An untouched site must not pass.",
+      "properties": {
+        "at": { "type": "string", "description": "Opens this path first.", "examples": ["/cart"] },
+        "text": { "$ref": "#/definitions/texts", "description": "Has to be readable on the page. Capital letters do not matter." },
+        "not": { "$ref": "#/definitions/texts", "description": "Must not be readable on the page." },
+        "url": { "type": "string", "description": "The path the visitor has to be on. * stands for anything.", "examples": ["/orders/*"] },
+        "js": { "type": "string", "description": "JavaScript that has to be true on the page. It may be a promise.", "examples": ["fetch('/api/cart').then((r) => r.json()).then((c) => c.items.length === 2)"] },
+        "answer": { "type": "string", "description": "Has to be part of the answer of the visitor. /.../ is a regular expression.", "examples": ["12.50", "/12[.,]50/"] },
+        "see": { "type": "string", "description": "A sentence that has to be true. An AI checks it on what people can read on the page." }
+      }
+    }
+  }
+}

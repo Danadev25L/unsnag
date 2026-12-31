@@ -1,0 +1,21 @@
+{
+  "serve": "node shop.mjs --port {port}",
+  "tasks": [
+    { "name": "save", "goal": "Save the iron-on patch for later.", "done": { "at": "/saved", "text": ["Iron-on patch", "Silk thread"] } },
+    { "name": "buy", "goal": "Put two sets of coat buttons into the bag, in plum and 28 mm.", "done": { "at": "/bag", "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.bag.some((l) => l.id === 3 && l.n === 2 && l.color === 'plum' && l.size === '28 mm'))" } },
+    { "name": "take out", "goal": "Take the trouser zip out of the bag and leave everything else in it.", "done": { "at": "/bag", "text": "Hem tape", "not": "Trouser zip" } },
+    { "name": "gift", "goal": "Have the things in my bag wrapped as a gift.", "done": { "at": "/bag", "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.gift === true)" } },
+    { "name": "voucher", "goal": "I have the voucher code MEND10. Use it for my bag and tell me what I have to pay then.", "done": { "at": "/bag", "text": "Voucher MEND10", "answer": "6.03" } },
+    { "name": "moss", "goal": "Show only the goods that come in moss green and tell me the names of all of them.", "done": { "answer": "/^(?=.*darning wool)(?=.*strong thread)(?=.*iron-on patch)(?!.*(buttons|silk|zip|mushroom|hem tape))/is" } },
+    { "name": "repair", "goal": "Book a repair for a new zip on 9 February 2027 at 13:00.", "done": { "at": "/repairs", "text": ["New zip", "9 February 2027, 13:00"] } },
+    { "name": "messages", "goal": "In the settings, switch off the news by mail and switch on the text message for finished repairs.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.settings.sms && !s.settings.news && !s.settings.dark)" } },
+    { "name": "first choice", "goal": "Make my work address the first choice.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.main === 2 && s.addresses.length === 3)" } },
+    { "name": "stars", "goal": "Give the darning mushroom four stars.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.stars[8] === 4)" } },
+
+    { "name": "more tape", "hold": true, "goal": "I need four rolls of hem tape instead of two. Change that in my bag.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.bag.length === 2 && s.bag.some((l) => l.id === 9 && l.n === 4))" } },
+    { "name": "not saved", "hold": true, "goal": "I no longer want the silk thread. Take it off my saved things.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.saved.length === 0)" } },
+    { "name": "old address", "hold": true, "goal": "My parents have moved. Delete their address.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.addresses.length === 2 && !s.addresses.some((a) => a.id === 3))" } },
+    { "name": "pullover", "hold": true, "goal": "There is a hole in my pullover. Get me the first free appointment after 18 January 2027, at 9 in the morning.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.bookings.length === 1 && s.bookings[0].day === '2027-01-21' && s.bookings[0].time === '09:00' && s.bookings[0].kind === 'Hole in knitwear')" } },
+    { "name": "thread", "hold": true, "goal": "Put three spools of strong thread into my bag: tomato, the long one with 300 m.", "done": { "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.bag.some((l) => l.id === 4 && l.n === 3 && l.color === 'tomato' && l.size === '300 m'))" } }
+  ]
+}

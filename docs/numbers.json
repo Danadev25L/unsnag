@@ -1,0 +1,168 @@
+{
+  "about": "Every measured number in the pictures, in the docs and in the PDF comes from here. After a new run: `node docs/make.mjs shop=<result.json>`. It takes the numbers over and draws everything again. What is not in a result.json is changed here by hand.",
+  "date": "2026-12-31",
+  "visitor": "Claude Haiku 5.5",
+  "fixer": "Claude Opus 5.6",
+  "chart": [
+    "shop",
+    "nullboard",
+    "miniwob"
+  ],
+  "shop": {
+    "name": "Demo shop",
+    "what": "our own, with typical mistakes",
+    "tasks": 15,
+    "tries": 45,
+    "before": 22,
+    "after": 45,
+    "stepsBefore": 496,
+    "stepsAfter": 207,
+    "chance": 6.2e-10,
+    "hold": {
+      "tasks": 5,
+      "tries": 15,
+      "before": 7,
+      "after": 15
+    },
+    "show": {
+      "task": "save",
+      "tries": 3,
+      "before": 0,
+      "after": 3,
+      "stepsBefore": 20,
+      "stepsAfter": 2
+    },
+    "fixes": 45,
+    "kilobytes": 15.4,
+    "pages": 16,
+    "axeBefore": 54,
+    "axeAfter": 2,
+    "calls": 832,
+    "dollars": 0.89,
+    "minutes": 10,
+    "rounds": [
+      {
+        "ok": 30,
+        "tries": 30,
+        "steps": 127
+      }
+    ],
+    "elements": 390,
+    "failed": 23,
+    "unsure": 8,
+    "pressed": {
+      "all": 54,
+      "switches": 13,
+      "open": 4,
+      "nothing": 8
+    },
+    "draft": {
+      "fixes": 44,
+      "wrong": 2,
+      "repaired": 45
+    }
+  },
+  "nullboard": {
+    "name": "Nullboard",
+    "what": "a real kanban app, not ours",
+    "tasks": 15,
+    "tries": 45,
+    "before": 37,
+    "after": 44,
+    "stepsBefore": 261,
+    "stepsAfter": 195,
+    "chance": 0.009,
+    "hold": {
+      "tasks": 5,
+      "tries": 15,
+      "before": 10,
+      "after": 14
+    },
+    "fixes": 26,
+    "pages": 7,
+    "axeBefore": 178,
+    "axeAfter": 21,
+    "calls": 581,
+    "dollars": 0.57,
+    "minutes": 6,
+    "kilobytes": 13.5,
+    "elements": 675,
+    "rounds": [
+      {
+        "ok": 30,
+        "tries": 30,
+        "steps": 125
+      }
+    ],
+    "failed": 8,
+    "unsure": 2,
+    "pressed": {
+      "all": 12,
+      "switches": 0,
+      "open": 0,
+      "nothing": 0
+    }
+  },
+  "scan": {
+    "pages": 7,
+    "controls": 169,
+    "clearBefore": 42,
+    "clearAfter": 166,
+    "seconds": 0.4,
+    "wholeCommand": 0.5,
+    "wholeCommandChrome": 1.1
+  },
+  "init": {
+    "tasks": 12,
+    "proven": 12,
+    "seconds": 69,
+    "calls": 62,
+    "dollars": 0.13
+  },
+  "lies": {
+    "good": 45,
+    "planted": 16,
+    "strong": {
+      "runs": 4,
+      "found": 64,
+      "of": 64,
+      "false": 2,
+      "checked": 296
+    },
+    "small": {
+      "runs": 6,
+      "found": 80,
+      "of": 96,
+      "false": 15,
+      "checked": 444
+    }
+  },
+  "safety": {
+    "pages": 30,
+    "look": 0.6,
+    "pictures": 6.5,
+    "axe": 0.9
+  },
+  "miniwob": {
+    "name": "MiniWoB++",
+    "what": "a public benchmark, 68 pages where visitors had trouble",
+    "tries": 272,
+    "before": 61,
+    "after": 142,
+    "stepsBefore": 1985,
+    "stepsAfter": 1310,
+    "chance": 2e-20,
+    "hold": {
+      "what": "versions the fixing AI never saw",
+      "tries": 136,
+      "before": 32,
+      "after": 70
+    },
+    "tried": 127,
+    "pages": 68,
+    "fixes": 266,
+    "calls": 6379,
+    "dollars": 18.39,
+    "minutes": 66
+  }
+}

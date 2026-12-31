@@ -1,0 +1,45 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, node: 22, browser: lightpanda }
+          - { os: ubuntu-latest, node: 24, browser: lightpanda }
+          - { os: ubuntu-latest, node: 24, browser: chrome }
+          - { os: macos-latest, node: 24, browser: lightpanda }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npx pacenote install
+        if: matrix.browser == 'lightpanda'
+      - run: npm test
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
+      - run: npm run types
+
+  # Our own GitHub Action, used the way others use it. A scan needs no AI and no key.
+  action:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: ./
+        with:
+          command: scan
+          directory: demo

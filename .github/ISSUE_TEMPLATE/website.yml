@@ -1,0 +1,34 @@
+name: It does badly on a website
+description: Agents stay stuck, a name is not true, or people notice a fix
+body:
+  - type: textarea
+    id: where
+    attributes:
+      label: What is it about on the page?
+      description: The HTML of the part, as short as possible. Leave out everything private.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: Its entry from unsnag.json, if there is one.
+      render: json
+  - type: textarea
+    id: fix
+    attributes:
+      label: The fix
+      description: What Unsnag wrote for it in unsnag.patch.json, or "none".
+      render: json
+  - type: textarea
+    id: better
+    attributes:
+      label: What would be right?
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Which AI visited, and which one wrote the fixes?
+      placeholder: claude-haiku-5-5 and claude-opus-5-6

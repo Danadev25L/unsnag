@@ -1,0 +1,53 @@
+name: Unsnag
+description: AI agents try real tasks on your website. If something stops them, new hidden names and states are written, tried, and put into a pull request.
+author: Unsnag contributors
+branding:
+  icon: scissors
+  color: orange
+inputs:
+  command:
+    description: check (tries all tasks once), fix (the same, and if something does not work any more, it opens a pull request with new fixes), or scan (without an AI, free)
+    default: check
+  args:
+    description: More options, the same as on the command line, for example --max 20
+    default: ''
+  directory:
+    description: The folder with unsnag.json in it
+    default: .
+  anthropic-api-key:
+    description: Not needed for scan. For another AI, set its key with env, for example OPENAI_API_KEY, and "model" in unsnag.json
+    default: ''
+  branch:
+    description: fix pushes new fixes to this branch. It belongs to Unsnag and is written over every time
+    default: unsnag/fixes
+  token:
+    description: Opens the pull request
+    default: ${{ github.token }}
+outputs:
+  pull-request:
+    description: Address of the pull request, if there is one
+    value: ${{ steps.unsnag.outputs.pull-request }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm install --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
+    - id: unsnag
+      shell: bash
+      # Inputs only go through the environment. Nothing of them becomes part of a command.
+      run: node "$GITHUB_ACTION_PATH/action/run.mjs"
+      env:
+        UNSNAG_COMMAND: ${{ inputs.command }}
+        UNSNAG_ARGS: ${{ inputs.args }}
+        UNSNAG_DIRECTORY: ${{ inputs.directory }}
+        UNSNAG_ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+        UNSNAG_BRANCH: ${{ inputs.branch }}
+        UNSNAG_TOKEN: ${{ inputs.token }}
+    - if: always() && steps.unsnag.outputs.report
+      uses: actions/upload-artifact@v7
+      with:
+        name: unsnag-report
+        path: ${{ steps.unsnag.outputs.report }}
+        include-hidden-files: true
+        overwrite: true
