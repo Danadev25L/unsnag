@@ -1,6 +1,6 @@
 [package]
 name = "unsnag"
-version = "2.0.0"
+version = "2.0.1"
 edition = "2024"
 rust-version = "1.95"
 description = "A website that fixes itself for AI agents. AI visitors try real tasks, tiny hidden fixes go where they get stuck, and only what helps stays."
@@ -29,7 +29,7 @@ hyper-rustls = { version = "0.27", default-features = false, features = ["aws-lc
 hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
 indexmap = { version = "2", features = ["serde"] }
 libc = "0.2"
-pacenote = { git = "https://github.com/Danadev25L/pacenote", tag = "v2.0.0" }
+pacenote = { git = "https://github.com/Danadev25L/pacenote", tag = "v2.0.2" }
 regex = "1"
 reqwest = { version = "0.13", features = ["json", "stream"] }
 rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs"] }

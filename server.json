@@ -3,7 +3,7 @@
   "name": "io.github.Danadev25L/unsnag",
   "title": "Unsnag",
   "description": "Website that fixes itself for AI agents",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "repository": {
     "url": "https://github.com/Danadev25L/unsnag",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "npm",
       "identifier": "unsnag",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "transport": {
         "type": "stdio"
       },

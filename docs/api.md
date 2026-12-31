@@ -4,7 +4,7 @@ What the command line does with a website can also be done from your own program
 
 ```toml
 [dependencies]
-unsnag = { git = "https://github.com/Danadev25L/unsnag", tag = "v2.0.0" }
+unsnag = { git = "https://github.com/Danadev25L/unsnag", tag = "v2.0.1" }
 tokio = { version = "1", features = ["full"] }
 ```
 

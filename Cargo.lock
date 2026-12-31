@@ -979,8 +979,8 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 
 [[package]]
 name = "pacenote"
-version = "2.0.0"
-source = "git+https://github.com/Danadev25L/pacenote?tag=v2.0.0#e2ba5fa91325014b0cb69f6266a3cdf224fe6994"
+version = "2.0.2"
+source = "git+https://github.com/Danadev25L/pacenote?tag=v2.0.2#08108db20c3a8bd272ecc31cd47c0f9e1ef8beaa"
 dependencies = [
  "anthropic",
  "base64",
@@ -1800,7 +1800,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "unsnag"
-version = "2.0.0"
+version = "2.0.1"
 dependencies = [
  "base64",
  "brotli",

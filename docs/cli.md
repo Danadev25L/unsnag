@@ -106,6 +106,7 @@ To connect only some of them, give their names, for example `unsnag setup codex 
 - **Claude Code, Codex, Gemini CLI and opencode** have a command of their own for this, and `setup` runs it. Codex stops a tool after a minute, so `setup` also gives it ten.
 - **Cursor, VS Code, Windsurf and Claude Desktop** get an entry in their settings. A copy of the old file is kept next to it.
 - **T3 Code** can only be connected by hand. `setup` says how.
+- **The browser** is downloaded at the end if it is missing, so that the first question of the AI does not have to wait for it.
 - **Any other program** that can use MCP servers starts it with `unsnag mcp`.
 
 The programs start Unsnag from where it is now. If you move it, run `unsnag setup` again. After that, the AI has two tools:

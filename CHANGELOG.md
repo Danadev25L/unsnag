@@ -2,6 +2,15 @@
 
 All notable changes stand here. The versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.0.1
+
+Repairs for slow internet lines and for busy computers. Most of them come with Pacenote 2.0.2. The browser Lightpanda is about 90 MB.
+
+- If the line breaks off while the browser is being downloaded, the next try goes on where it was. Before, it began again from zero.
+- An AI that asks `unsnag mcp` before the browser is there gets an answer after 40 seconds: how much has arrived, and that it goes on by itself. Many AI programs stop a tool after a minute and then only show an error.
+- `unsnag setup` downloads the browser as well, so that the first question does not have to wait for it.
+- In Chrome, a click of a visitor that opens a page is no longer over too early. On a busy computer it could look as if the click had done nothing.
+
 ## 2.0.0
 
 Unsnag is one program now, written in Rust. Version 1 was written in JavaScript.

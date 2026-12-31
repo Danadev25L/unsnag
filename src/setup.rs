@@ -16,6 +16,7 @@ pub async fn setup(v: &Given, print: fn(&str), say: fn(&str), ask: Option<Ask>) 
         remove: v.has("remove"),
         yes: v.has("yes"),
         npx: v.has("npx"),
+        browser: true,
         say: Some(Arc::new(if v.has("print") { print } else { say })),
         ask,
         example: "use unsnag to check my website on http://localhost:3000".into(),

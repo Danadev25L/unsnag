@@ -20,7 +20,7 @@ use indexmap::IndexMap;
 use pacenote::ai::{self, AiOptions, make_ai};
 use pacenote::engine::{Browser, Engine, Launch, Page};
 use pacenote::guard::is_private;
-use pacenote::protocol::{About, Call, Reply, Tools, talk};
+use pacenote::protocol::{About, Call, FIRST, Reply, Tools, talk};
 use pacenote::session::{Event, On};
 use pacenote::{Error, Result, Snap, js};
 use regex::Regex;
@@ -277,9 +277,17 @@ impl Server {
         Ok(Config { site: at.site, folder, cwd: self.cwd.clone(), enter, browser: self.browser, ..Config::default() })
     }
 
+    /// Every call has a browser of its own. The very first one may still have to be downloaded, and no AI waits for that long.
+    async fn browser(&self) -> Result<Browser> {
+        Browser::launch(Launch { browser: self.browser, patience: Some(FIRST), ..Launch::default() }).await
+    }
+
     async fn scan(&self, config: Config, args: &Value, o: Call) -> Result<String> {
         let pages = number(&args["pages"]).map_or(12, |n| n.max(0.0).ceil() as usize);
-        let r = scan(&config, Quick { pages, signal: Some(o.signal), ..Quick::default() }).await?;
+        let browser = self.browser().await?;
+        let r = scan(&config, Quick { browser: Some(&browser), pages, signal: Some(o.signal), ..Quick::default() }).await;
+        browser.close().await;
+        let r = r?;
         let paths = r.pages.iter().map(|p| p.path.as_str()).collect::<Vec<_>>().join(" ");
         let on = format!("on {}: {}", few(r.pages.len(), "page"), cut(&paths, 300));
         let all = few(r.controls, "thing");
@@ -298,7 +306,7 @@ impl Server {
 
     async fn try_task(&self, config: Config, args: &Value, o: Call) -> Result<String> {
         let app = App::new(Config { keep: true, reset: String::new(), ..config });
-        let browser = Browser::launch(Launch { browser: self.browser, ..Launch::default() }).await?;
+        let browser = self.browser().await?;
         let r = self.tried(&app, &browser, args, o).await;
         app.close().await;
         browser.close().await;
