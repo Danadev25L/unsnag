@@ -980,6 +980,7 @@ checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 [[package]]
 name = "pacenote"
 version = "2.0.0"
+source = "git+https://github.com/Danadev25L/pacenote?tag=v2.0.0#e2ba5fa91325014b0cb69f6266a3cdf224fe6994"
 dependencies = [
  "anthropic",
  "base64",
