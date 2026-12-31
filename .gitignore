@@ -1,7 +1,3 @@
-node_modules/
-types/
-.unsnag/
-unsnag-demo/
-*.tgz
-.DS_Store
-.env
+target
+.unsnag
+dist

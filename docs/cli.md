@@ -13,10 +13,13 @@ unsnag [command] [site] [options]
 | `serve [site]` | shows the website with the fixes in it | no |
 | `apply <folder>` | writes the fixes into HTML files | no |
 | `build` | makes `unsnag.js` from `unsnag.patch.json` | no |
-| `demo` | puts a small shop into `unsnag-demo` and runs the whole loop there | yes |
+| `demo` | makes the folder `unsnag-demo` for a small shop and runs the whole loop there | yes |
+| `demo-shop` | only opens this shop, at `--port` or `4000` | no |
 | `mcp` | a server for [AI programs that build websites](#for-ai-programs-that-build-websites) | only for `try_task` |
 | `setup [names]` | connects this server with the programs on this computer | no |
 | `help` | the same as `--help` | no |
+
+The [GitHub Action](../README.md#the-website-fixes-itself) starts `unsnag action`, which is not made for people.
 
 ## The site
 
@@ -69,7 +72,7 @@ With `--task`, the new fixes are written into the folder `.unsnag`. The fixes fo
 | `--min <percent>` | | check | exit code 1 if fewer tasks than that work |
 | `--fix` | | check | looks for new fixes if a task no longer works or a page has changed |
 | `--bare` | | scan, check | without the fixes |
-| `--port <n>` | | serve | where to show the website. Without it `4400`, or any other free one |
+| `--port <n>` | | serve, demo-shop | where to show the website. Without it, `serve` takes `4400` or any other free one |
 | `--write` | `-w` | apply | really writes. Without it, the changes are only shown |
 | `--print` | | setup | changes nothing and shows how to do it by hand |
 | `--remove` | | setup | takes it out again |
@@ -96,7 +99,7 @@ An option counts more than the same key in `unsnag.json`. What you give to `init
 Claude Code, Codex, Cursor and other programs can use Unsnag while they work on your website. This command connects them. It shows what it has found and what it would do, and asks before it does it:
 
 ```bash
-npx unsnag setup
+unsnag setup
 ```
 
 To connect only some of them, give their names, for example `unsnag setup codex cursor`. The names are `claude`, `codex`, `gemini`, `opencode`, `cursor`, `vscode`, `windsurf`, `claude-desktop` and `t3`.
@@ -104,7 +107,9 @@ To connect only some of them, give their names, for example `unsnag setup codex 
 - **Claude Code, Codex, Gemini CLI and opencode** have a command of their own for this, and `setup` runs it. Codex stops a tool after a minute, so `setup` also gives it ten.
 - **Cursor, VS Code, Windsurf and Claude Desktop** get an entry in their settings. A copy of the old file is kept next to it.
 - **T3 Code** can only be connected by hand. `setup` says how.
-- **Any other program** that can use MCP servers starts it with `npx -y unsnag mcp`.
+- **Any other program** that can use MCP servers starts it with `unsnag mcp`<!--npm-->, or with `npx -y unsnag mcp`<!--/npm-->.
+
+The programs start Unsnag from where it is now. If you move it, run `unsnag setup` again.
 
 After that, the AI has two tools:
 
@@ -191,6 +196,7 @@ If no fix made anything better, the patch and `unsnag.js` are not touched. The f
 | `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY` | the keys for these AIs |
 | `PACENOTE_BASE_URL`, `PACENOTE_API_KEY` | address and key for `custom:<model>` |
 | `PACENOTE_ENGINE` | `chrome`, if you always want this browser |
+| `PACENOTE_BROWSER`, `CHROME_PATH` | where Lightpanda or Chrome is, if Unsnag does not find it |
 | `NO_COLOR` | no colors in the terminal |
 | `GITHUB_STEP_SUMMARY` | set by GitHub. The result is added to the page of the run |
 

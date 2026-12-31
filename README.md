@@ -5,13 +5,47 @@
   </picture>
 </h1>
 
-Unsnag finds out where AI agents get stuck on your website, and fixes it. AI visitors try real tasks, a strong AI writes small hidden names and states for what stopped them, and new visitors show whether it works now.
+Unsnag makes a website work for AI agents. It finds out where they get stuck, and fixes it: AI visitors try real tasks, a strong AI writes small hidden names and states for what stopped them, and new visitors show whether it works now.
 
-People see no difference. [Try it on a small shop](#try-it), [use it on your own website](#your-own-website), [give it to your coding agent](#for-your-coding-agent), or [let it look after your website every week](#the-website-fixes-itself).
+People see no difference. The fixes are ordinary accessibility attributes, ARIA roles, names and states, so screen readers use them as well.
+
+It is one program, written in Rust. Run it in your terminal, give it to your coding agent as an [MCP server](#for-your-coding-agent), or let the [GitHub Action](#the-website-fixes-itself) look after your website every week.
 
 Made by [Dana Bestun](https://danabestun.dev) ([GitHub](https://github.com/Danadev25L)). Free and open source, with the [MIT license](LICENSE).
 
 <a href="docs/film.mp4"><img alt="A short film of Unsnag at work. Click to see all of it." src="docs/img/film.webp"></a>
+
+## Try it on your website
+
+```bash
+curl -fsSL https://github.com/Danadev25L/unsnag/releases/latest/download/install.sh | sh
+unsnag scan your-website.com
+```
+
+This is free, needs no key and changes nothing. `scan` opens up to 12 pages and lists everything one can click or fill in that does not say what it is. A part of what it says about our small demo shop:
+
+```text
+42 of 169 things one can click or fill in say what they are (24 %). The others:
+
+Can be clicked, but nothing says so
+   12 × div.ib             / and 2 more       <div class="ib" data-do="save" data-id…
+
+Has no name
+    9 × button.ib          /                  <button class="ib" data-do="add" data-…
+
+Is switched on or chosen, but only its look says so
+    2 × div.ib             / and 1 more       <div class="ib on" data-do="save" data…
+```
+
+### Other ways to install it
+
+The first line is for macOS and Linux. It puts the program into `~/.local/bin`, and tells you what to do if your terminal does not look there. These work as well:
+
+- Homebrew: `brew tap Danadev25L/unsnag https://github.com/Danadev25L/unsnag && brew install Danadev25L/unsnag/unsnag`<!--npm-->
+- npm, also on Windows: `npm i -g unsnag`, or without installing anything `npx -y unsnag scan your-website.com`<!--/npm-->
+- Rust: `cargo install --git https://github.com/Danadev25L/unsnag`
+
+The browser [Lightpanda](https://github.com/lightpanda-io/browser) is fetched the first time, about 90 MB. Where it does not run, such as on an older macOS, Unsnag takes Chrome if it is there. The [release](https://github.com/Danadev25L/unsnag/releases/latest) has a program for Windows too. It needs Chrome, and we have not tried it on a real Windows computer yet.
 
 ## What an agent sees
 
@@ -73,17 +107,15 @@ This is the fix for the heart:
 }
 ```
 
-The parts in braces are filled in for every card, and they follow the page: once the heart is on, `aria-pressed` says so. These are ordinary attributes that screen readers use as well.
+The parts in braces are filled in for every card, and they follow the page: once the heart is on, `aria-pressed` says so.
 
-## Try it
+## Watch it fix a small shop
 
 ```bash
-npx unsnag demo
+unsnag demo
 ```
 
-This puts a small shop into the folder `unsnag-demo`, lets AI agents try 15 tasks there, fixes what stops them and tries again. With Claude it costs about $1 and takes about 10 minutes, so it asks before it starts. At the end, open `unsnag-demo/.unsnag/report.html`.
-
-You need [Node.js](https://nodejs.org) 22 or newer on macOS or Linux, on Windows inside WSL. The browser [Lightpanda](https://github.com/lightpanda-io/browser) is fetched the first time, about 90 MB. `npx pacenote doctor` shows if anything is missing.
+This opens a small shop on your computer, lets AI agents try 15 tasks there, fixes what stops them and tries again. With Claude it costs about $1 and takes about 10 minutes, so it asks before it starts. At the end, open `unsnag-demo/.unsnag/report.html`.
 
 ### Sign in
 
@@ -100,10 +132,10 @@ Other AIs work too: `--model openai:<model>`, `gemini:<model>` or `openrouter:<m
 ## Your own website
 
 ```bash
-npx unsnag scan "npm run dev -- --port {port}"   # 1. what is unclear? Needs no AI
-npx unsnag init "npm run dev -- --port {port}"   # 2. an AI writes tasks into unsnag.json
-npx unsnag                                       # 3. agents try, fixes, new agents try
-npx unsnag serve                                 # 4. look at it with the fixes
+unsnag scan "npm run dev -- --port {port}"   # 1. what is unclear? Needs no AI
+unsnag init "npm run dev -- --port {port}"   # 2. an AI writes tasks into unsnag.json
+unsnag                                       # 3. agents try, fixes, new agents try
+unsnag serve                                 # 4. look at it with the fixes
 ```
 
 After step 2, read the tasks once and change what is not right. Your website can be given in several ways:
@@ -133,16 +165,16 @@ This is what you have at the end:
 There are three ways. One is enough.
 
 1. **With the script.** Put `unsnag.js` next to your other files and load it first in the head of every page: `<script src="/unsnag.js"></script>`. It keeps the names and states true while the page changes. In the browser console, `unsnag.check()` shows what every fix does, and `unsnag.off()` takes all of them away.
-2. **In finished HTML files.** `npx unsnag apply dist` shows what would change, and `--write` does it. States such as "switched on" follow the page, so they cannot stand in a file and stay with `unsnag.js`. A name such as "Bag, 3 in it" is written down as it is at that moment. If a script changes it later, use the first way.
+2. **In finished HTML files.** `unsnag apply dist` shows what would change, and `--write` does it. States such as "switched on" follow the page, so they cannot stand in a file and stay with `unsnag.js`. A name such as "Bag, 3 in it" is written down as it is at that moment. If a script changes it later, use the first way.
 3. **In your source code.** Give `.unsnag/FIXES.md` to your coding agent, or do it by hand. In the long run this is the best way, because then you no longer need the script.
 
 ### For your coding agent
 
 ```bash
-npx unsnag setup
+unsnag setup
 ```
 
-This connects Unsnag with the AI programs on your computer, such as Claude Code, Codex, Gemini CLI, opencode and Cursor. It shows what it will do and asks once. `--print` only shows how to do it by hand, and `--remove` takes it out again. Any other program that can use MCP servers starts it with `npx -y unsnag mcp`.
+This connects Unsnag with the AI programs on your computer, such as Claude Code, Codex, Gemini CLI, opencode and Cursor. It shows what it will do and asks once. `--print` only shows how to do it by hand, and `--remove` takes it out again. Any other program that can use MCP servers starts it with `unsnag mcp`<!--npm-->, or with `npx -y unsnag mcp`<!--/npm-->.
 
 Your agent has two new tools then, for the website it is working on:
 
@@ -236,7 +268,7 @@ Exit codes: 0 done, 1 check or scan found something, 2 it could not be done
 
 ```json
 {
-  "serve": "node shop.mjs --port {port}",
+  "serve": "unsnag demo-shop --port {port}",
   "tasks": [
     {
       "name": "take out",
@@ -322,7 +354,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci && npm run build # what your website needs before it can start
-      - uses: Danadev25L/unsnag@v1
+      - uses: Danadev25L/unsnag@v2
         with:
           command: fix
           anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -339,7 +371,7 @@ GitHub has rules of its own for this. Other workflows wait on such a pull reques
 For pull requests, `scan` is often enough. It needs no AI and no key, so it also works for pull requests from forks:
 
 ```yaml
-      - uses: Danadev25L/unsnag@v1
+      - uses: Danadev25L/unsnag@v2
         with:
           command: scan
           args: --max 3 # fails if more than 3 things are unclear
@@ -364,6 +396,8 @@ The output `pull-request` is its address. After a repair, the report is kept as 
 </picture>
 
 Claude Haiku 5.5 tried every task three times before and three times after the fixes, always on a fresh copy. Claude Opus 5.6 wrote the fixes. A try only counts if the task is done at the end and the visitor knows it. Accessibility mistakes are counted with axe-core, without color contrast, because no fix can change a color.
+
+These numbers and the costs below were measured with version 1, which was written in JavaScript. Version 2 does the same in Rust: from the same recorded runs, both wrote the same files, byte for byte.
 
 ### Our demo shop
 
@@ -415,7 +449,7 @@ Luck alone gives a result this good about once in 110 times. In 2 of the 8 tries
 
 <!-- /miniwob -->
 
-[bench/README.md](bench/README.md) shows how to repeat it, and the result of every page.
+[The folder of the benchmark](https://github.com/Danadev25L/unsnag/tree/v1.0.0/bench) shows how to repeat it with version 1, and the result of every page.
 
 ### Are false names found?
 
@@ -463,33 +497,33 @@ const context = await browser.newContext()
 await context.addInitScript({ path: 'unsnag.js' })
 ```
 
-With Pacenote:
+With [Pacenote](https://github.com/Danadev25L/pacenote), in Rust:
 
-```js
-import { readFile } from 'node:fs/promises'
-import { Browser } from 'pacenote'
-import { build } from 'unsnag'
+```rust
+use pacenote::engine::{Browser, Launch, Open};
 
-const patch = JSON.parse(await readFile('unsnag.patch.json', 'utf8'))
-const browser = await Browser.launch()
-const page = await browser.newPage({ after: [build(patch)] })
+let script = std::fs::read_to_string("unsnag.js")?;
+let browser = Browser::launch(Launch::default()).await?;
+let page = browser.new_page(Open { after: vec![script], ..Open::default() }).await?;
 ```
 
 ## As a library
 
-```js
-import { improve, loadConfig, save } from 'unsnag'
+Unsnag is a Rust crate, too:
 
-const config = await loadConfig('unsnag.json')
-const result = await improve(config)
+```rust
+use unsnag::{config::{Read, load_config}, improve::{Options, improve}, report::save};
 
-console.log(result.all.before.ok, 'of', result.all.before.tries)   // 22 of 45
-console.log(result.all.after.ok, 'of', result.all.after.tries)     // 45 of 45
+let config = load_config("unsnag.json", Read::default()).await?;
+let result = improve(&config, Options::default()).await?;
 
-await save(result, config)   // unsnag.patch.json, unsnag.js and the report
+println!("{} of {}", result.all.before.ok, result.all.before.tries); // 22 of 45
+println!("{} of {}", result.all.after.ok, result.all.after.tries); // 45 of 45
+
+save(&result, &config).await?; // unsnag.patch.json, unsnag.js and the report
 ```
 
-`scan`, `check`, `serve`, `apply` and `build` are there as well, and so are types for TypeScript.
+[docs/api.md](docs/api.md) shows the rest. The JavaScript library is version 1 and stays [as it was](https://github.com/Danadev25L/unsnag/tree/v1.0.0)<!--npm-->: `npm install unsnag@1`<!--/npm-->.
 
 ## More to read
 
@@ -498,9 +532,9 @@ await save(result, config)   // unsnag.patch.json, unsnag.js and the report
 - [What a fix can do](docs/fixes.md)
 - [Everything in unsnag.json](docs/config.md)
 - [All commands and options](docs/cli.md)
-- [All functions of the library](docs/api.md)
+- [The Rust crate](docs/api.md)
 - [All of this as a PDF](docs/unsnag.pdf)
-- [How to repeat the MiniWoB++ run](bench/README.md)
+- [How to repeat the MiniWoB++ run](https://github.com/Danadev25L/unsnag/tree/v1.0.0/bench)
 
 ## Related work
 
@@ -511,8 +545,8 @@ await save(result, config)   // unsnag.patch.json, unsnag.js and the report
 
 ## Licenses
 
-Unsnag is made by [Dana Bestun](https://danabestun.dev) and has the [MIT license](LICENSE), and so has Pacenote, the library it is built on. axe-core has the MPL-2.0 license and is installed as a package.
+Unsnag is made by [Dana Bestun](https://danabestun.dev) and has the [MIT license](LICENSE), and so has Pacenote, the library it is built on. axe-core has the [MPL-2.0 license](vendor/axe-LICENSE) and is inside the program, unchanged.
 
-Lightpanda has the AGPL-3.0 license. It is not part of this package. It is downloaded from its makers and runs as a separate program.
+Lightpanda has the AGPL-3.0 license. It is not part of this program. It is downloaded from its makers and runs as a separate program.
 
-Nullboard and MiniWoB++ were only used for measuring. They are not part of this package either.
+Nullboard and MiniWoB++ were only used for measuring. They are not part of this program either.

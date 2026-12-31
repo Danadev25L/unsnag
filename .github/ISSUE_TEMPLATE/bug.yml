@@ -30,8 +30,8 @@ body:
     id: versions
     attributes:
       label: Versions
-      description: The output of `npx unsnag --version` and `node --version`, and your system.
-      placeholder: unsnag 1.0.0, Node.js 24.12.0, macOS 27
+      description: The output of `unsnag --version`, your system, and how you installed it.
+      placeholder: unsnag 2.0.0, macOS 27, install.sh
     validations:
       required: true
   - type: dropdown

@@ -1,5 +1,5 @@
 {
-  "serve": "node shop.mjs --port {port}",
+  "serve": "unsnag demo-shop --port {port}",
   "tasks": [
     { "name": "save", "goal": "Save the iron-on patch for later.", "done": { "at": "/saved", "text": ["Iron-on patch", "Silk thread"] } },
     { "name": "buy", "goal": "Put two sets of coat buttons into the bag, in plum and 28 mm.", "done": { "at": "/bag", "js": "fetch('/state.json').then((r) => r.json()).then((s) => s.bag.some((l) => l.id === 3 && l.n === 2 && l.color === 'plum' && l.size === '28 mm'))" } },

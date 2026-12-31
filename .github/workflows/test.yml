@@ -11,35 +11,28 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, node: 22, browser: lightpanda }
-          - { os: ubuntu-latest, node: 24, browser: lightpanda }
-          - { os: ubuntu-latest, node: 24, browser: chrome }
-          - { os: macos-latest, node: 24, browser: lightpanda }
+          - { os: ubuntu-latest, browser: lightpanda }
+          - { os: ubuntu-latest, browser: chrome }
+          - { os: macos-latest, browser: lightpanda }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
         with:
-          node-version: ${{ matrix.node }}
-      - run: npm install --ignore-scripts --no-audit --no-fund
-      - run: npx pacenote install
+          path: ${{ github.event.repository.name }}
+      # The other tools are built with Pacenote, and look for it in the folder next to theirs.
+      - uses: actions/checkout@v7
+        if: github.event.repository.name != 'pacenote'
+        with:
+          repository: ${{ github.repository_owner }}/pacenote
+          path: pacenote
+      - run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
+        if: matrix.browser == 'chrome'
+      - run: cargo run --locked --manifest-path ../pacenote/Cargo.toml -- install
         if: matrix.browser == 'lightpanda'
-      - run: npm test
+      - run: cargo test --locked
         env:
           TEST_BROWSER: ${{ matrix.browser }}
-      - run: npm run types
-
-  # Our own GitHub Action, used the way others use it. A scan needs no AI and no key.
-  action:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-      - uses: ./
-        with:
-          command: scan
-          directory: demo

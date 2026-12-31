@@ -2,6 +2,20 @@
 
 All notable changes stand here. The versions follow [Semantic Versioning](https://semver.org/).
 
+## 2.0.0
+
+Unsnag is one program now, written in Rust. Version 1 was written in JavaScript.
+
+If you use it on the command line, nothing changes. The commands and options, the files and the answers are the same, and `unsnag.json` and `unsnag.patch.json` go on working as they are.
+
+- It no longer needs Node.js. One line installs it, see [the README](README.md#try-it-on-your-website).
+- There is a program for Windows, with Chrome as the browser. We have not tried it on a real Windows computer yet.
+- The GitHub Action is `Danadev25L/unsnag@v2`.
+- `unsnag setup` tells your AI programs where this program is, and no longer starts it with `npx`. If you have connected version 1, run it once more.
+- `unsnag demo-shop` opens the small shop of the demo, for a look around.
+- An address that cannot be one, such as `localhost:99999`, ends with a message. Version 1 said the same and then never ended.
+- The library is a Rust crate, see [docs/api.md](docs/api.md). JavaScript that imports `unsnag` stays on version 1.
+
 ## 1.0.0
 
 The first version.

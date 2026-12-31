@@ -1,0 +1,10 @@
+{
+  "title": "Unsnag",
+  "owner": "Danadev25L",
+  "desc": "Website that fixes itself for AI agents",
+  "keywords": ["mcp", "browser", "mcp-server", "model-context-protocol", "browser-automation", "web-agent", "ai-agent", "playwright", "claude", "a11y", "github-action"],
+  "files": ["schema.json"],
+  "tries": {
+    "scan PAGE": "Has no name"
+  }
+}

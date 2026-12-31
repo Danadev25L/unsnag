@@ -1,0 +1,52 @@
+[package]
+name = "unsnag"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A website that fixes itself for AI agents. AI visitors try real tasks, tiny hidden fixes go where they get stuck, and only what helps stays."
+authors = ["Dana Bestun (https://danabestun.dev)"]
+license = "MIT"
+repository = "https://github.com/Danadev25L/unsnag"
+keywords = ["ai", "agent", "accessibility", "aria", "testing"]
+categories = ["command-line-utilities", "web-programming", "accessibility"]
+
+[lib]
+name = "unsnag"
+
+[[bin]]
+name = "unsnag"
+path = "src/main.rs"
+
+[dependencies]
+base64 = "0.23"
+brotli = "9"
+fancy-regex = "0.22"
+flate2 = "1"
+futures-util = "0.3"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1", "server"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["aws-lc-rs", "http1", "rustls-platform-verifier", "tls12"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+indexmap = { version = "2", features = ["serde"] }
+libc = "0.2"
+pacenote = { path = "../pacenote", version = "2.0.0" }
+regex = "1"
+reqwest = { version = "0.13", features = ["json", "stream"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.11"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+url = "2"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = true

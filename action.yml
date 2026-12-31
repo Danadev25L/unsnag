@@ -30,13 +30,17 @@ outputs:
 runs:
   using: composite
   steps:
+    # The program of the same version as this action. If a step before has put one on the PATH, that one is taken.
     - shell: bash
-      working-directory: ${{ github.action_path }}
-      run: npm install --omit=dev --ignore-scripts --no-audit --no-fund --loglevel=error
+      run: |
+        command -v unsnag > /dev/null && exit
+        version=$(sed -n 's/^version = "\(.*\)"$/\1/p' "$GITHUB_ACTION_PATH/Cargo.toml" | head -1)
+        npm install --global --prefix "$RUNNER_TEMP/unsnag" "unsnag@$version" --no-audit --no-fund --loglevel=error
+        printf '%s\n' "$RUNNER_TEMP/unsnag/bin" "$RUNNER_TEMP/unsnag" >> "$GITHUB_PATH"
     - id: unsnag
       shell: bash
       # Inputs only go through the environment. Nothing of them becomes part of a command.
-      run: node "$GITHUB_ACTION_PATH/action/run.mjs"
+      run: unsnag action
       env:
         UNSNAG_COMMAND: ${{ inputs.command }}
         UNSNAG_ARGS: ${{ inputs.args }}
