@@ -3,6 +3,7 @@
 # It publishes nothing. Everything is in dist/ then, and the last lines say what to do with it.
 set -eu
 cd "$(dirname "$0")/.."
+node ship/licenses.mjs --check
 rm -rf dist
 ship/build.sh
 node ship/pack.mjs

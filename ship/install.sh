@@ -39,7 +39,7 @@ main() {
   case $(uname -s) in
     Darwin) system=apple-darwin ;;
     Linux) system=unknown-linux-musl ;;
-    *) stop "This script is for macOS and Linux. On Windows: npm i -g $name" ;;
+    *) stop "This script is for macOS and Linux. For Windows there is a zip file: @SITE@/releases" ;;
   esac
   case $(uname -m) in
     arm64 | aarch64) chip=aarch64 ;;

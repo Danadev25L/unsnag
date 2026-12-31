@@ -1,6 +1,6 @@
 # Why it is built this way
 
-These are the main decisions, each with its reason, its price and the numbers that spoke for it. The numbers were measured on <!--= {date} -->2026-12-31<!--/--> with <!--= {visitor} -->Claude Haiku 5.5<!--/--> as the visitor and <!--= {fixer} -->Claude Opus 5.6<!--/--> as the fixer and judge. The demo shop is our own, so it shows how something works, but proves nothing about other websites.
+These are the main decisions, each with its reason, its price and the numbers that spoke for it. The numbers were measured on <!--= {date} -->2026-12-31<!--/--> with <!--= {visitor} -->Claude Haiku 5.5<!--/--> as the visitor and <!--= {fixer} -->Claude Opus 5.6<!--/--> as the fixer and judge. Most of them come from version 1. Version 2 does the same, and [the last section](#one-program-in-rust-not-a-javascript-package) says how we know. The demo shop is our own, so it shows how something works, but proves nothing about other websites.
 
 ## Hidden names, not a changed website
 
@@ -132,3 +132,21 @@ It cannot tell what a page looks like as a picture. If Chrome is on the computer
 axe-core is the usual tool to find accessibility mistakes, so one could begin with its list. But it does not report a `<div>` that can be clicked and has no name (tried with version 4.14.1). It only reports real buttons and links. These `<div>`s are where agents get stuck.
 
 So the visits say what has to be fixed. axe-core has another job: with the fixes, there must not be a single new mistake. On both websites there were fewer: <!--= {shop.axeBefore} -->54<!--/--> before and <!--= {shop.axeAfter} -->2<!--/--> after on <!--= {shop.pages} -->16<!--/--> pages of the demo shop, and <!--= {nullboard.axeBefore} -->178<!--/--> before and <!--= {nullboard.axeAfter} -->21<!--/--> after on <!--= {nullboard.pages} -->7<!--/--> pages of Nullboard.
+
+## One program in Rust, not a JavaScript package
+
+Version 1 was written in JavaScript, without a build step. The part that runs inside a website has to be JavaScript anyway, and a changed line could be tried at once.
+
+But whoever wanted to look at a website a single time needed Node.js first. And every AI program that is connected with `unsnag mcp` keeps it running the whole day, so it should be small. Version 2 is one file, and all it needs is a browser.
+
+| | Version 1, JavaScript | Version 2, Rust |
+|---|---|---|
+| What has to be there first | Node.js 22 or newer | nothing |
+| Size without the browser | <!--= {rust.disk.one} -->28.6<!--/--> MB in <!--= {rust.disk.packages} -->11<!--/--> packages, and Node.js | <!--= {rust.disk.two} -->24.8<!--/--> MB in one file |
+| Memory of `unsnag mcp` while it waits | <!--= {rust.memory.one} -->60.4<!--/--> MB | <!--= {rust.memory.two} -->8.6<!--/--> MB |
+
+Both were measured on the same Mac with an Apple chip.
+
+**How we know that both do the same.** Version 1 worked through real pages, real visits and thousands of spoiled copies of them, and wrote down every answer. Version 2 got the same, and the answers were compared letter by letter. For patches, settings, HTML files and headers alone, these are <!--= {rust.same.lines} -->151,582<!--/--> lines, and all of them are equal. From <!--= {rust.same.results} -->166<!--/--> recorded results, both make the same report, the same list of fixes, the same patch and the same `unsnag.js`. The tests of version 1 that start the program from outside pass with version 2 as well.
+
+**The price:** a change has to be compiled before it can be tried, and every release is built for five systems. A JavaScript program can no longer import Unsnag. It can start it as a command, or stay on [version 1](https://github.com/Danadev25L/unsnag/tree/v1.0.0).

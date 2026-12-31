@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 
 const LETTERS = JSON.parse(readFileSync(new URL('letters.json', import.meta.url), 'utf8'));
 
-/** The colours of the report (src/report.js), and what cloth and thread need on top of them. */
+/** The colours of the report (src/report.css), and what cloth and thread need on top of them. */
 export const LOOK = {
   light: {
     cloth: '#c8d5e7', patch: '#dae4f1', seam: '#9db1cd', ink: '#14203a', soft: '#3f5170', before: '#2c4d8c', after: '#a34400', bad: '#a01c2c',
@@ -238,7 +238,7 @@ export function banner(c) {
   return page(W, H, 'Unsnag. Finds where AI agents get stuck on your website, and fixes it.', `${base.defs}${art.defs}<clipPath id="in"><path d="M-9 0H1271V360H-9z"/></clipPath>${s.defs}`, `${base.body}<g clip-path="url(#in)">${art.body}</g>${words}`, art.style);
 }
 
-/** A cut-out of the demo shop's first page (demo/shop.mjs), a bit larger than life. `on`: the heart is pressed. */
+/** A cut-out of the demo shop's first page (src/shop.rs), a bit larger than life. `on`: the heart is pressed. */
 function shop(s, id, w, h, on) {
   const z = 1.9, x = 26, t = 113, b = 42 * z;
   let grid = '';

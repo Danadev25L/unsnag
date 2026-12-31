@@ -545,7 +545,7 @@ save(&result, &config).await?; // unsnag.patch.json, unsnag.js and the report
 
 ## Licenses
 
-Unsnag is made by [Dana Bestun](https://danabestun.dev) and has the [MIT license](LICENSE), and so has Pacenote, the library it is built on. axe-core has the [MPL-2.0 license](vendor/axe-LICENSE) and is inside the program, unchanged.
+Unsnag is made by [Dana Bestun](https://danabestun.dev) and has the [MIT license](LICENSE), and so has Pacenote, the library it is built on. axe-core has the [MPL-2.0 license](vendor/axe-LICENSE) and is inside the program, unchanged. The texts of all licenses of what is inside the program are in [THIRD-PARTY.txt](THIRD-PARTY.txt).
 
 Lightpanda has the AGPL-3.0 license. It is not part of this program. It is downloaded from its makers and runs as a separate program.
 

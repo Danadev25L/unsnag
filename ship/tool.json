@@ -3,6 +3,10 @@
   "owner": "Danadev25L",
   "desc": "Website that fixes itself for AI agents",
   "keywords": ["mcp", "browser", "mcp-server", "model-context-protocol", "browser-automation", "web-agent", "ai-agent", "playwright", "claude", "a11y", "github-action"],
+  "inside": [
+    { "name": "axe-core 4.14.1", "license": "MPL-2.0", "from": "https://github.com/dequelabs/axe-core", "files": ["vendor/axe-LICENSE"] },
+    { "name": "packages inside axe-core", "license": "MIT AND ISC", "from": "https://github.com/dequelabs/axe-core", "files": ["vendor/axe-LICENSE-3RD-PARTY"] }
+  ],
   "files": ["schema.json"],
   "tries": {
     "scan PAGE": "Has no name"

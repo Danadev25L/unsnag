@@ -37,7 +37,7 @@ If you change what an AI is told, or how the fixes are checked, a green test run
 
 ## Style
 
-- Rust the way `cargo fmt` writes it. JavaScript only for what runs inside a website, in `js/`. A new dependency needs a very good reason.
+- Rust the way `cargo fmt` writes it. JavaScript only for what runs inside a website, in `js/`. A new dependency needs a very good reason. If `Cargo.lock` has changed, run `node ship/licenses.mjs`. It writes the licenses into `THIRD-PARTY.txt` again.
 - Comments are short and say why. What the code does should be clear from the code.
 - Messages and docs are in plain English with short sentences. Say what happened and what one can do now.
 - Numbers come with how they were measured.

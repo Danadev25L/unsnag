@@ -2,7 +2,7 @@
 
 Unsnag is a loop around a website. AI visitors try real tasks. The places where they get stuck are looked into. A strong AI writes small hidden fixes for them, and new visitors show if it has become better.
 
-This page is for people who want to change Unsnag, or who want to know exactly what it does. How to use it is in the [README](../README.md), and the reasons are in [Why it is built this way](decisions.md).
+This page is for people who want to change Unsnag, or who want to know exactly what it does. How to use it is in the [README](../README.md), and the reasons are in [Why it is built this way](decisions.md). The measured numbers on this page come from version 1, the one in JavaScript. [Version 2 writes the same](decisions.md#one-program-in-rust-not-a-javascript-package).
 
 ## The parts
 
@@ -17,48 +17,51 @@ The browser, the clicks, the waiting, the way to the different AIs and the work 
 
 ### A map of the files
 
-There is no build step. What is in `src/` is what runs.
+The Rust code is in `src/`, and `cargo build` makes one program of it. Only what runs inside a website is JavaScript. It is in `js/`, one function in each file, and a few short pieces stand right where they are used. The program carries all of it in itself, and also axe-core, the demo shop and the look of the report. So nothing has to lie next to it.
 
 | File | What it does |
 |---|---|
 | **To begin** | |
-| `bin/unsnag.js`, `src/cli.js` | the command line |
-| `src/index.js` | what other programs can use |
-| `src/config.js` | reads `unsnag.json`, puts in what is not set, says what is wrong |
-| `src/source.js` | understands what people type for a website, and guesses how a project is started |
-| `src/app.js` | starts copies of the website, makes sure that none is left behind, and says where visitors may go |
-| `src/static.js` | shows a folder with finished files as a website |
-| `src/init.js` | lets an AI write the tasks, and proves each of them |
-| `src/scan.js` | walks through a website and lists what is unclear |
-| `src/mcp.js` | `unsnag mcp`, the server for AI programs that build websites |
+| `src/main.rs`, `src/cli.rs`, `src/args.rs` | the command line |
+| `src/lib.rs` | the crate, for other programs |
+| `src/config.rs` | reads `unsnag.json`, puts in what is not set, says what is wrong |
+| `src/source.rs` | understands what people type for a website, and guesses how a project is started |
+| `src/app.rs` | starts copies of the website, makes sure that none is left behind, and says where visitors may go |
+| `src/static.rs` | shows a folder with finished files as a website |
+| `src/init.rs` | lets an AI write the tasks, and proves each of them |
+| `src/scan.rs` | walks through a website and lists what is unclear |
+| `src/mcp.rs`, `src/setup.rs` | `unsnag mcp`, the server for AI programs that build websites, and `unsnag setup`, which connects them with it |
 | **Visits** | |
-| `src/visit.js` | one visitor, one task, one copy |
-| `src/view.js` | what a visitor gets to see and is told |
-| `src/judge.js` | has it really worked? |
-| `src/snags.js` | finds the places where visitors got stuck, and tells a visit in a few lines |
+| `src/visit.rs` | one visitor, one task, one copy |
+| `src/view.rs` | what a visitor gets to see and is told |
+| `src/judge.rs` | has it really worked? |
+| `src/snags.rs` | finds the places where visitors got stuck, and tells a visit in a few lines |
 | **Looking into it** | |
-| `src/states.js` | keeps pages as files and opens them again |
-| `src/inside.js` | code that runs inside a page: keep it, shorten it, list what can be used, compare how it looks |
-| `src/probe.js` | presses what is unclear and writes down what happens |
+| `src/states.rs` | keeps pages as files and opens them again |
+| `js/`, `src/inside.rs` | code that runs inside a page: keep it, shorten it, list what can be used, compare how it looks |
+| `src/probe.rs` | presses what is unclear and writes down what happens |
 | **Fixes** | |
-| `src/fix.js` | asks the AI for fixes, tries them on all pages, sends complaints back |
-| `src/patch.js` | what a fix may do, and how `unsnag.js` is made |
-| `src/runtime.js` | the code in `unsnag.js` |
-| `src/safe.js` | does it look the same, and are there new accessibility mistakes? |
+| `src/fix.rs` | asks the AI for fixes, tries them on all pages, sends complaints back |
+| `src/patch.rs` | what a fix may do, and how `unsnag.js` is made |
+| `js/runtime.js` | the code in `unsnag.js` |
+| `src/safe.rs` | does it look the same, and are there new accessibility mistakes? |
 | **The whole** | |
-| `src/loop.js` | the rounds, what is kept, and `check` |
-| `src/stats.js` | before and after, and how likely luck is |
-| `src/report.js` | the report and all files a run writes |
+| `src/improve.rs` | the rounds, what is kept, and `check` |
+| `src/stats.rs` | before and after, and how likely luck is |
+| `src/report.rs` | the report and all files a run writes |
 | **Bringing it to a website** | |
-| `src/proxy.js` | `unsnag serve` |
-| `src/apply.js` | `unsnag apply` |
+| `src/proxy.rs` | `unsnag serve` |
+| `src/apply.rs` | `unsnag apply` |
+| `action.yml`, `src/action.rs` | the GitHub Action |
 | **Around it** | |
-| `action.yml`, `action/run.mjs` | the GitHub Action |
+| `src/web.rs` | a tiny web server on this computer, for folders, kept pages and `unsnag serve` |
+| `src/json.rs`, `src/path.rs` | write JSON and put paths together exactly as version 1 did |
 | `schema.json` | explains `unsnag.json` to editors |
-| `demo/` | the small shop |
-| `bench/` | the run with the public benchmark MiniWoB++ |
-| `test/` | the tests. `fake.mjs` answers instead of an AI, `shop.mjs` and `site.mjs` are small websites |
-| `docs/make.mjs` | draws the pictures, puts the numbers into these pages and makes the PDF. The drawing is in `pictures.mjs`, the PDF in `book.mjs` |
+| `src/shop.rs`, `demo/` | the small shop, also as `unsnag demo-shop` |
+| `vendor/` | axe-core, unchanged, with its license |
+| `tests/` | the tests. `fake.rs` answers instead of an AI, and `site.rs` has small websites. The ones called `golden` compare with what version 1 wrote. Those lines are about 200 MB and not in the repository |
+| `ship/` | builds the program for five systems, and makes the install script and the packages |
+| `docs/make.mjs` | draws the pictures, puts the numbers into these pages and makes the PDF. The drawing is in `pictures.mjs`, the PDF in `book.mjs`. This is JavaScript, and nothing of it is in the program |
 
 ## One run
 
@@ -224,3 +227,4 @@ These never leave your computer:
 - **Other websites.** A task can only go through one that is in [`hosts`](config.md#hosts-websites-that-belong-to-yours).
 - **Canvas.** What is only painted has no elements that could get a name.
 - **Lightpanda** can do less than Chrome. If a page does not work there, use `--browser chrome`.
+- **Windows.** There is a program for it, but it was not tried on a real Windows computer yet. Lightpanda does not exist there, so it needs Chrome. If somebody kills Unsnag there, a copy of the website can stay behind.

@@ -30,7 +30,7 @@ const SYSTEMS = [
   return { ...s, program, file: `dist/bin/${s.rust}/${program}`, part: `${name}-${s.os}-${s.cpu}`, folder: `${name}-${version}-${s.rust}` };
 });
 const ready = SYSTEMS.filter((s) => existsSync(s.file));
-const papers = ['README.md', 'LICENSE'].filter((f) => existsSync(f));
+const papers = ['README.md', 'LICENSE', 'THIRD-PARTY.txt'].filter((f) => existsSync(f));
 
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const sum = (data) => createHash('sha256').update(data).digest('hex');
@@ -77,7 +77,7 @@ function forNpm() {
     os: [s.os], cpu: [s.cpu],
     // Yarn keeps packages in zip files if it may, and from there no program can be started.
     preferUnplugged: true,
-  }, { [s.program]: s.file, LICENSE: 'LICENSE' }));
+  }, { [s.program]: s.file, LICENSE: 'LICENSE', 'THIRD-PARTY.txt': 'THIRD-PARTY.txt' }));
   const main = pack({
     name, mcpName, description, ...card,
     // Cargo allows five, npm more.

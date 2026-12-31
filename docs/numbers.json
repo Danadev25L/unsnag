@@ -164,5 +164,21 @@
     "calls": 6379,
     "dollars": 18.39,
     "minutes": 66
+  },
+  "rust": {
+    "about": "Version 1 and version 2 side by side, without an AI. Measured by hand.",
+    "disk": {
+      "one": 28.6,
+      "packages": 11,
+      "two": 24.8
+    },
+    "memory": {
+      "one": 60.4,
+      "two": 8.6
+    },
+    "same": {
+      "lines": 151582,
+      "results": 166
+    }
   }
 }

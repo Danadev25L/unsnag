@@ -43,4 +43,6 @@ Say what somebody could do with it, and how to see it for ourselves. A small pag
 
 ## What is downloaded
 
-The browser Lightpanda comes from its own releases on GitHub, once, and has to match a checksum that is written into Pacenote. Its usage statistics are switched off, and Unsnag has none.
+Unsnag itself comes from the releases of this repository. The install script and Homebrew compare it with a checksum before they put it on your computer.
+
+The browser Lightpanda comes from its own releases on GitHub, once, and has to match a checksum that is written into Unsnag. Its usage statistics are switched off, and Unsnag has none.

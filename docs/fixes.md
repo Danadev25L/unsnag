@@ -115,7 +115,7 @@ Everything else is refused. There is no way to set a style, a class, an address,
 
 ## What is refused, and why
 
-A fix is judged in two places. `src/patch.js` looks at the fix alone, before it is taken into a patch and every time a patch is read. The code in `src/runtime.js` looks at every single element inside the page, because a selector can hit something else one day.
+A fix is judged in two places. `src/patch.rs` looks at the fix alone, before it is taken into a patch and every time a patch is read. The code in `js/runtime.js` looks at every single element inside the page, because a selector can hit something else one day.
 
 **In the fix itself**
 
@@ -174,9 +174,9 @@ In the console of the browser:
 ## Changing one by hand
 
 1. Change `unsnag.patch.json`.
-2. `npx unsnag build` checks it and makes `unsnag.js` again. If something is not allowed, it says which fix and why.
-3. `npx unsnag serve` shows the website with the new fixes. It reads the patch again when the file changes, so reloading the page is enough. Type `unsnag.check()` into the console to see if your fix finds something.
-4. `npx unsnag check` lets visitors try the tasks with it.
+2. `unsnag build` checks it and makes `unsnag.js` again. If something is not allowed, it says which fix and why.
+3. `unsnag serve` shows the website with the new fixes. It reads the patch again when the file changes, so reloading the page is enough. Type `unsnag.check()` into the console to see if your fix finds something.
+4. `unsnag check` lets visitors try the tasks with it.
 
 The next run of the loop starts with the fixes that are in the file, also with yours. It may change them if they do not help. With `--fresh` it starts from nothing.
 
