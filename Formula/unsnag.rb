@@ -3,27 +3,27 @@
 class Unsnag < Formula
   desc "Website that fixes itself for AI agents"
   homepage "https://github.com/Danadev25L/unsnag"
-  version "2.0.0"
+  version "2.0.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.0/unsnag-2.0.0-aarch64-apple-darwin.tar.gz"
-      sha256 "efb457509965e588c5f8ce973a9c9c2491cec3032f17c5248456c101f49bf8ec"
+      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.1/unsnag-2.0.1-aarch64-apple-darwin.tar.gz"
+      sha256 "26d94c5b9b378476bf39d032f3f2f09699295098913ea2e6bb751b1ccffb067a"
     end
     on_intel do
-      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.0/unsnag-2.0.0-x86_64-apple-darwin.tar.gz"
-      sha256 "026ee4d10eff77d911e65330452cb07e496e1f8971be573a716a6098ad32d3ad"
+      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.1/unsnag-2.0.1-x86_64-apple-darwin.tar.gz"
+      sha256 "06727ded68aee7d2f3bcfe5cca46e898a5a3d7686993adc22628b2d62cf62865"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.0/unsnag-2.0.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "daf114cb4a4f2bb65b3bcf4f15e76f37a83a15fc77bdfcdd962d8b8b8c905f74"
+      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.1/unsnag-2.0.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "57f7d1e2acdff588680a1cc036bd202b0656a1b62a51c177bd6d747ff3e3d60c"
     end
     on_intel do
-      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.0/unsnag-2.0.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "18775f3b47de01efd070d0d2693b521ce189dd6b77c3c1500ee2fab9a4b4b97b"
+      url "https://github.com/Danadev25L/unsnag/releases/download/v2.0.1/unsnag-2.0.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "6ba0ff8714f320e373013466b6361f3de77cc08891167981c1608ed9641a4f4d"
     end
   end
 
