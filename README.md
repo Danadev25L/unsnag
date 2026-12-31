@@ -523,6 +523,15 @@ save(&result, &config).await?; // unsnag.patch.json, unsnag.js and the report
 
 [docs/api.md](docs/api.md) shows the rest. The JavaScript library is version 1 and stays [as it was](https://github.com/Danadev25L/unsnag/tree/v1.0.0).
 
+## The other two tools
+
+Unsnag has two sisters. Each of them works alone.
+
+| Tool | What it is for |
+|---|---|
+| [Crowfly](https://github.com/Danadev25L/crowfly) | finds things on websites for AI agents: one question, and the answer is the right button with the way to it |
+| [Pacenote](https://github.com/Danadev25L/pacenote) | does whole tasks on websites and remembers the way |
+
 ## More to read
 
 - [How it is built](docs/architecture.md)
