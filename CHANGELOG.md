@@ -14,6 +14,7 @@ If you use it on the command line, nothing changes. The commands and options, th
 - The GitHub Action is `Danadev25L/unsnag@v2`.
 - `unsnag setup` tells your AI programs where this program is, and no longer starts it with `npx`. If you have connected version 1, run it once more.
 - `unsnag demo-shop` opens the small shop of the demo, for a look around.
+- A new `unsnag.json` gets its `$schema` from this repository. To have it in an older file too, copy the line from [docs/config.md](docs/config.md).
 - An address that cannot be one, such as `localhost:99999`, ends with a message. Version 1 said the same and then never ended.
 - The library is a Rust crate, see [docs/api.md](docs/api.md). JavaScript that imports `unsnag` stays on version 1.
 
