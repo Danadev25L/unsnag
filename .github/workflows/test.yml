@@ -16,22 +16,12 @@ jobs:
           - { os: macos-latest, browser: lightpanda }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
-    defaults:
-      run:
-        working-directory: ${{ github.event.repository.name }}
     steps:
       - uses: actions/checkout@v7
-        with:
-          path: ${{ github.event.repository.name }}
-      # The other tools are built with Pacenote, and look for it in the folder next to theirs.
-      - uses: actions/checkout@v7
-        if: github.event.repository.name != 'pacenote'
-        with:
-          repository: ${{ github.repository_owner }}/pacenote
-          path: pacenote
       - run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
         if: matrix.browser == 'chrome'
-      - run: cargo run --locked --manifest-path ../pacenote/Cargo.toml -- install
+      # Pacenote brings the browser.
+      - run: curl -fsSL https://github.com/Danadev25L/pacenote/releases/latest/download/install.sh | sh && ~/.local/bin/pacenote install
         if: matrix.browser == 'lightpanda'
       - run: cargo test --locked
         env:
