@@ -561,7 +561,8 @@ export function cover(c, { version, date }) {
   const x = 128, y = 760, z = 2, bag = pocket(c, 0, 0, (W - 2 * x) / z, 390, sh);
   const words = s.text(x + 84, y + 206, 92, 'Engineering docs', { face: 'bold', fill: c.ink })
     + ['How it is built, and why.', 'What a fix can do.', 'Every setting, command and function.'].map((l, i) => s.text(x + 84, y + 300 + i * 66, 50, l, { fill: c.ink })).join('')
-    + tape(s, x + 84, y + 512, 34, `${version}  ${date}`, c.orange, dice(5)).body;
+    + tape(s, x + 84, y + 512, 34, `${version}  ${date}`, c.orange, dice(5)).body
+    + s.text(x + 84, y + 660, 50, 'Dana Bestun', { face: 'bold', fill: c.ink });
   return page(W, H, 'Unsnag, the engineering docs', `${base.defs}${art.defs}${s.defs}`, `${base.body}<g transform="translate(-4 150)scale(1.23)">${art.body}</g><g transform="translate(${x} ${y})scale(${z})">${sh.all}${bag}</g>${words}`);
 }
 

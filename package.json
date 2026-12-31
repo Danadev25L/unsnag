@@ -4,6 +4,7 @@
   "description": "A website that fixes itself for AI agents. AI agents try real tasks on your site, Unsnag sees where they get stuck, adds hidden names and states, and proves with new tries that it works.",
   "keywords": ["ai", "agent", "accessibility", "aria", "testing", "lightpanda", "llm", "website", "a11y"],
   "type": "module",
+  "author": { "name": "Dana Bestun", "url": "https://danabestun.dev" },
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/Danadev25L/unsnag.git" },
   "homepage": "https://github.com/Danadev25L/unsnag#readme",

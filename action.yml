@@ -1,6 +1,6 @@
 name: Unsnag
 description: AI agents try real tasks on your website. If something stops them, new hidden names and states are written, tried, and put into a pull request.
-author: Unsnag contributors
+author: Dana Bestun
 branding:
   icon: scissors
   color: orange

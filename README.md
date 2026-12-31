@@ -9,6 +9,8 @@ Unsnag finds out where AI agents get stuck on your website, and fixes it. AI vis
 
 People see no difference. [Try it on a small shop](#try-it), [use it on your own website](#your-own-website), [give it to your coding agent](#for-your-coding-agent), or [let it look after your website every week](#the-website-fixes-itself).
 
+Made by [Dana Bestun](https://danabestun.dev) ([GitHub](https://github.com/Danadev25L)). Free and open source, with the [MIT license](LICENSE).
+
 <a href="docs/film.mp4"><img alt="A short film of Unsnag at work. Click to see all of it." src="docs/img/film.webp"></a>
 
 ## What an agent sees
@@ -509,7 +511,7 @@ await save(result, config)   // unsnag.patch.json, unsnag.js and the report
 
 ## Licenses
 
-Unsnag has the [MIT license](LICENSE), and so has Pacenote, the library it is built on. axe-core has the MPL-2.0 license and is installed as a package.
+Unsnag is made by [Dana Bestun](https://danabestun.dev) and has the [MIT license](LICENSE), and so has Pacenote, the library it is built on. axe-core has the MPL-2.0 license and is installed as a package.
 
 Lightpanda has the AGPL-3.0 license. It is not part of this package. It is downloaded from its makers and runs as a separate program.
 
