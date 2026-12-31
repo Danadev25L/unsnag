@@ -76,7 +76,6 @@ With `--task`, the new fixes are written into the folder `.unsnag`. The fixes fo
 | `--write` | `-w` | apply | really writes. Without it, the changes are only shown |
 | `--print` | | setup | changes nothing and shows how to do it by hand |
 | `--remove` | | setup | takes it out again |
-| `--npx` | | setup | the programs start Unsnag with `npx`, not from where it is now |
 
 A page counts as changed if a fix finds nothing there any more, and more things have no name than when the fixes were made. A list that only happens to be empty is no change.
 
@@ -107,7 +106,7 @@ To connect only some of them, give their names, for example `unsnag setup codex 
 - **Claude Code, Codex, Gemini CLI and opencode** have a command of their own for this, and `setup` runs it. Codex stops a tool after a minute, so `setup` also gives it ten.
 - **Cursor, VS Code, Windsurf and Claude Desktop** get an entry in their settings. A copy of the old file is kept next to it.
 - **T3 Code** can only be connected by hand. `setup` says how.
-- **Any other program** that can use MCP servers starts it with `unsnag mcp`<!--npm-->, or with `npx -y unsnag mcp`<!--/npm-->.
+- **Any other program** that can use MCP servers starts it with `unsnag mcp`.
 
 The programs start Unsnag from where it is now. If you move it, run `unsnag setup` again. After that, the AI has two tools:
 

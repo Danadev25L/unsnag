@@ -69,7 +69,6 @@ Options
   --write                apply: really does it
   --print                setup: only shows how to do it by hand
   --remove               setup: takes it out again
-  --npx                  setup: the programs start it with npx, not from where it is now
 
   --config <file>        unsnag.json
   --patch <file>         unsnag.patch.json

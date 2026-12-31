@@ -41,8 +41,7 @@ Is switched on or chosen, but only its look says so
 
 The first line is for macOS and Linux. It puts the program into `~/.local/bin`, and tells you what to do if your terminal does not look there. These work as well:
 
-- Homebrew: `brew tap Danadev25L/unsnag https://github.com/Danadev25L/unsnag && brew install Danadev25L/unsnag/unsnag`<!--npm-->
-- npm, also on Windows: `npm i -g unsnag`, or without installing anything `npx -y unsnag scan your-website.com`<!--/npm-->
+- Homebrew: `brew tap Danadev25L/unsnag https://github.com/Danadev25L/unsnag && brew install Danadev25L/unsnag/unsnag`
 - Rust: `cargo install --git https://github.com/Danadev25L/unsnag`
 
 The browser [Lightpanda](https://github.com/lightpanda-io/browser) is fetched the first time, about 90 MB. Where it does not run, such as on an older macOS, Unsnag takes Chrome if it is there. The [release](https://github.com/Danadev25L/unsnag/releases/latest) has a program for Windows too. It needs Chrome, and we have not tried it on a real Windows computer yet.
@@ -174,7 +173,7 @@ There are three ways. One is enough.
 unsnag setup
 ```
 
-This connects Unsnag with the AI programs on your computer, such as Claude Code, Codex, Gemini CLI, opencode and Cursor. It shows what it will do and asks once. `--print` only shows how to do it by hand, and `--remove` takes it out again. Any other program that can use MCP servers starts it with `unsnag mcp`<!--npm-->, or with `npx -y unsnag mcp`<!--/npm-->.
+This connects Unsnag with the AI programs on your computer, such as Claude Code, Codex, Gemini CLI, opencode and Cursor. It shows what it will do and asks once. `--print` only shows how to do it by hand, and `--remove` takes it out again. Any other program that can use MCP servers starts it with `unsnag mcp`.
 
 Your agent has two new tools then, for the website it is working on:
 
@@ -247,7 +246,6 @@ Options
   --write                apply: really does it
   --print                setup: only shows how to do it by hand
   --remove               setup: takes it out again
-  --npx                  setup: the programs start it with npx, not from where it is now
 
   --config <file>        unsnag.json
   --patch <file>         unsnag.patch.json
@@ -523,7 +521,7 @@ println!("{} of {}", result.all.after.ok, result.all.after.tries); // 45 of 45
 save(&result, &config).await?; // unsnag.patch.json, unsnag.js and the report
 ```
 
-[docs/api.md](docs/api.md) shows the rest. The JavaScript library is version 1 and stays [as it was](https://github.com/Danadev25L/unsnag/tree/v1.0.0)<!--npm-->: `npm install unsnag@1`<!--/npm-->.
+[docs/api.md](docs/api.md) shows the rest. The JavaScript library is version 1 and stays [as it was](https://github.com/Danadev25L/unsnag/tree/v1.0.0).
 
 ## More to read
 
