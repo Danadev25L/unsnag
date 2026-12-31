@@ -3,17 +3,34 @@
  * is not in the cart of the second one.
  */
 import { spawn } from 'node:child_process';
-import { createServer } from 'node:net';
+import { connect, createServer } from 'node:net';
 import { host } from './static.js';
 
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
-const freePort = () => new Promise((ok, no) => { const s = createServer(); s.once('error', no); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); }); });
+const answers = (port) => new Promise((ok) => { const c = connect(port, '127.0.0.1'); c.once('connect', () => { c.destroy(); ok(true); }); c.once('error', () => ok(false)); });
+const free = (port) => new Promise((ok) => { const s = createServer(); s.once('error', () => ok(false)); s.listen(port, '127.0.0.1', () => s.close(() => ok(true))); });
+
+let last = Math.floor(Math.random() * 12000);
+/**
+ * A port for the next copy. We count up from somewhere, and do not ask the system for one: between the question and the start
+ * of the copy it would give the same port to another run of Unsnag, and one of the two would take the copy of the other for its own.
+ */
+export async function freePort() {
+  for (let i = 0; i < 12000; i++) {
+    last = (last + 1) % 12000;
+    const port = 20000 + last;
+    // Somebody who listens on all addresses leaves 127.0.0.1 free on a Mac, but would answer in our place.
+    if (!(await answers(port)) && (await free(port))) return port;
+  }
+  throw new Error('There is no free port on this computer.');
+}
 
 /**
  * Nothing that was started may stay behind, no matter how Unsnag ends. So a tiny shell waits next to it,
  * with a line to us. When we are gone, the line breaks, and it stops everything that was started.
  */
-const WATCH = 'read -r _; kill -9 -- "-$GROUP"';
+// Without the usual `--` before the number: the shell of Debian and Ubuntu does not know it here.
+const WATCH = 'read -r _; kill -9 "-$GROUP"';
 function watch(pid) {
   if (!pid || process.platform === 'win32') return () => {};
   const w = spawn('/bin/sh', ['-c', WATCH, 'unsnag-watch'], { env: { PATH: process.env.PATH, GROUP: String(pid) }, detached: true, stdio: ['pipe', 'ignore', 'ignore'] });
@@ -57,7 +74,8 @@ function start(command, { cwd, env }) {
 async function ready(url, p, patience) {
   const end = Date.now() + patience;
   for (;;) {
-    try { await (await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(5000) })).arrayBuffer(); return; } catch { /* not yet */ }
+    const up = await fetch(url, { redirect: 'manual', signal: AbortSignal.timeout(5000) }).then((r) => r.arrayBuffer()).then(() => true, () => false);
+    if (up && p.child.exitCode === null) return;
     if (p.child.exitCode !== null) throw new Error(`The site stopped right after its start.\n${p.log()}`);
     if (Date.now() > end) throw new Error(`The site did not answer on ${url} within ${patience / 1000} seconds. Does it use {port} or PORT?\n${p.log()}`);
     await sleep(25);
@@ -70,7 +88,7 @@ export class App {
 
   async #copy() {
     const { serve, cwd } = this.config;
-    // Two copies can be given the same free port in the same moment. Then one of them simply tries again.
+    // Another program can still be faster and take the port. Then we simply try again with the next one.
     for (let i = 0; ; i++) {
       const port = await freePort();
       const p = start(serve.replaceAll('{port}', String(port)), { cwd, env: { PORT: String(port) } });

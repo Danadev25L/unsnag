@@ -151,7 +151,7 @@ export class Server extends Protocol {
     const did = [];
     for (const { say } of v.turns.flatMap((t) => t.did)) if (did.at(-1)?.say === say) did.at(-1).n++; else did.push({ say, n: 1 });
     const list = did.slice(0, 30).map(({ say, n }, i) => `${i + 1}. ${cut(say, 200)}${n > 1 ? `, ${n} times` : ''}`);
-    return [...list, ...(did.length > 30 ? [`and ${few(did.length - 30, 'more')}`] : []), ...(v.answer ? [`Its answer: ${cut(v.answer, 300)}`] : [])].join('\n');
+    return [...list, ...(did.length > 30 ? [`and ${did.length - 30} more`] : []), ...(v.answer ? [`Its answer: ${cut(v.answer, 300)}`] : [])].join('\n');
   }
 }
 

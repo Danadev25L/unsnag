@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { complete } from '../src/config.js';
 import { choose, review, truth, write } from '../src/fix.js';
 import { changes, probe, proofText, ways } from '../src/probe.js';
-import { rules, sameLook } from '../src/safe.js';
+import { painter, rules, sameLook } from '../src/safe.js';
 import { places, snagsOf, story } from '../src/snags.js';
 import { States } from '../src/states.js';
 import { visit } from '../src/visit.js';
@@ -200,6 +200,21 @@ test('nobody notices a fix, and no rule for accessible websites is broken', asyn
     const good = await rules(b, pages, [ADD]);
     assert.deepEqual([good.notes, good.after < good.before], [[], true]);
   } finally { await s.close(); }
+});
+
+test('the text of a picture is not taken for a change of the page', async (t) => {
+  const pictures = await painter();
+  if (!pictures) { t.skip('needs Chrome'); return; }
+  const s = await site({ '/': page(`<h1>Tea</h1><main><a href="/green"><img src="/green.png"></a><p>Green tea, <b class="new">new</b></p></main>`, { title: 'Tea' }) });
+  try {
+    const { states } = await trip(s, () => 'fail no');
+    const pages = [...states.all.values()];
+    const text = { find: 'img', set: { alt: 'A cup of green tea' } };
+    assert.deepEqual(await sameLook(await browser(), pages, [text], { pictures }), []);
+    // The fixes were really there when the page was painted.
+    const [alt] = await States.open(pictures, pages, (p) => p.eval(() => { const i = document.querySelector('img'); return [i.alt, i.complete && i.naturalWidth]; }), { fixes: [text] });
+    assert.deepEqual(alt, ['A cup of green tea', 1]);
+  } finally { await s.close(); await pictures.close(); }
 });
 
 test('of many pages of one kind the ones with something new are taken', () => {

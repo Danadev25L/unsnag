@@ -190,7 +190,7 @@ If no fix made anything better, the patch and `unsnag.js` are not touched. The f
 | `ANTHROPIC_API_KEY` | the key for Claude. Not needed if you are signed in with `claude` or `ant auth login` |
 | `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY` | the keys for these AIs |
 | `PACENOTE_BASE_URL`, `PACENOTE_API_KEY` | address and key for `custom:<model>` |
-| `PACENOTE_BROWSER` | `chrome`, if you always want this browser |
+| `PACENOTE_ENGINE` | `chrome`, if you always want this browser |
 | `NO_COLOR` | no colors in the terminal |
 | `GITHUB_STEP_SUMMARY` | set by GitHub. The result is added to the page of the run |
 

@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { App, enter, sideBySide } from '../src/app.js';
+import { App, enter, freePort, sideBySide } from '../src/app.js';
 import { complete } from '../src/config.js';
 import { judge, untouched } from '../src/judge.js';
 import { tryOut } from '../src/source.js';
@@ -51,6 +52,16 @@ test('it is known before the start whether visitors can have copies of their own
   assert.equal(one.two, false);
   assert.match(one.why, /database is locked/);
   await assert.rejects(tryOut(complete({ serve: 'exit 1', tasks: [] })), /stopped right after its start/);
+});
+
+test('a copy never gets a port on which somebody else answers', async () => {
+  const one = await freePort();
+  const others = await Promise.all([1, 2].map((k) => new Promise((ok) => { const s = createServer((q, r) => r.end('somebody else')); s.once('error', () => ok(null)); s.listen(20000 + ((one - 20000 + k) % 12000), '127.0.0.1', () => ok(s)); })));
+  try {
+    const next = await freePort();
+    assert.ok(others.every((s) => s?.address()?.port !== next), 'the port is taken');
+    assert.ok(next > one || next < one - 6000, 'the ports go up');
+  } finally { for (const s of others) s?.close(); }
 });
 
 test('nothing stays behind, not even when Unsnag is killed the hard way', async () => {

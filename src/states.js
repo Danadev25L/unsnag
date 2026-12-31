@@ -10,6 +10,8 @@ import { usable } from './view.js';
 
 /** A frozen page has no scripts. What listened to clicks before still counts as something to press. */
 const LISTEN = `document.addEventListener('DOMContentLoaded', () => { for (const e of document.querySelectorAll('[data-un-click]')) e.addEventListener('click', () => {}); });`;
+/** An empty picture. Where a picture is missing, a browser writes its `alt`, and on the real website nobody sees that. */
+const BLANK = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', 'base64');
 const bare = (html) => html.replace(/ data-un(-click)?="[^"]*"/g, '');
 
 export class States {
@@ -47,7 +49,8 @@ export class States {
     const files = new Map();
     const server = createServer((req, res) => {
       const html = files.get(req.headers.host);
-      // The frozen page answers under its own path. Pictures and the like are not there any more.
+      // The frozen page answers under its own path. Pictures are empty, everything else is not there any more.
+      if (/^image\//.test(req.headers.accept || '')) { res.writeHead(200, { 'content-type': 'image/gif' }).end(BLANK); return; }
       if (!html || !/text\/html|^\*\/\*$|^$/.test(req.headers.accept || '') || /\.(png|jpe?g|gif|svg|webp|ico|css|js|woff2?)(\?|$)/i.test(req.url)) { res.writeHead(404).end(); return; }
       res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(html);
     });
