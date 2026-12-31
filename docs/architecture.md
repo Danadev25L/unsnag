@@ -227,4 +227,4 @@ These never leave your computer:
 - **Other websites.** A task can only go through one that is in [`hosts`](config.md#hosts-websites-that-belong-to-yours).
 - **Canvas.** What is only painted has no elements that could get a name.
 - **Lightpanda** can do less than Chrome. If a page does not work there, use `--browser chrome`.
-- **Windows.** There is a program for it, but it was not tried on a real Windows computer yet. Lightpanda does not exist there, so it needs Chrome. If somebody kills Unsnag there, a copy of the website can stay behind.
+- **Windows** needs Chrome, and Unsnag was not tried on a real Windows computer yet. If it is killed there, a copy of the website can stay behind.

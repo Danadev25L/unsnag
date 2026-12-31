@@ -109,9 +109,7 @@ To connect only some of them, give their names, for example `unsnag setup codex 
 - **T3 Code** can only be connected by hand. `setup` says how.
 - **Any other program** that can use MCP servers starts it with `unsnag mcp`<!--npm-->, or with `npx -y unsnag mcp`<!--/npm-->.
 
-The programs start Unsnag from where it is now. If you move it, run `unsnag setup` again.
-
-After that, the AI has two tools:
+The programs start Unsnag from where it is now. If you move it, run `unsnag setup` again. After that, the AI has two tools:
 
 | Tool | What it takes | What it answers |
 |---|---|---|
