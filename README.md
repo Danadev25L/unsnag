@@ -291,6 +291,7 @@ Exit codes: 0 done, 1 check or scan found something, 2 it could not be done
 ```
 
 - **`goal`** is what a person would ask for, in their own words: what is wanted, not which button to press.
+- **`start`** sets the page where the visitor begins. Set `"start": "/bag"` to begin on the bag page. The default is `/`. Use `done.at` to choose where Unsnag checks the result.
 - **`done`** says how to tell that it worked. `at` opens a path first. `text` has to be readable there, and `not` must not be. `url` is the path the visitor has to be on, `js` is JavaScript that has to be true, and `answer` has to be in what the visitor says. All parts together have to be true. A plain sentence works too, then an AI judges it.
 - **`hold`** keeps a task back. The AI that writes the fixes never sees it. If such tasks work better as well, the website has really become clearer, and the fixes are not just made for the other tasks. With 6 or more tasks, `init` keeps back every third one.
 

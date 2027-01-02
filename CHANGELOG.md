@@ -2,6 +2,10 @@
 
 All notable changes stand here. The versions follow [Semantic Versioning](https://semver.org/).
 
+## Not released yet
+
+- The README shows how to choose the page where a task begins.
+
 ## 2.0.1
 
 Repairs for slow internet lines and for busy computers. Most of them come with Pacenote 2.0.2. The browser Lightpanda is about 90 MB.
